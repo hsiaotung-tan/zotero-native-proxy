@@ -51,7 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin master
-          git checkout master
+          git checkout -f -B master origin/master
 
           node -e '
             const fs = require("fs");
