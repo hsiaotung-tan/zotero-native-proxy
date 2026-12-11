@@ -1,0 +1,92 @@
+name: Auto Release Zotero Plugin
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract version & update manifest.json
+        id: vars
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            manifest.version = process.argv[1];
+            manifest.applications.zotero.update_url =
+              `https://raw.githubusercontent.com/${process.argv[2]}/master/updates.json`;
+            fs.writeFileSync("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+          ' "$VERSION" "${{ github.repository }}"
+
+      - name: Package XPI
+        run: |
+          zip -r zotero-native-proxy.xpi manifest.json bootstrap.js content
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.vars.outputs.tag }}" zotero-native-proxy.xpi \
+            --title "${{ steps.vars.outputs.tag }}" \
+            --generate-notes
+
+      - name: Update updates.json & manifest.json on master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin master
+          git checkout master
+
+          node -e '
+            const fs = require("fs");
+            const version = process.argv[1];
+            const tag = process.argv[2];
+            const repo = process.argv[3];
+
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            manifest.version = version;
+            manifest.applications.zotero.update_url =
+              `https://raw.githubusercontent.com/${repo}/master/updates.json`;
+            fs.writeFileSync("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+
+            const addonId = manifest.applications.zotero.id;
+            const updates = {
+              addons: {
+                [addonId]: {
+                  updates: [
+                    {
+                      version: version,
+                      update_link: `https://github.com/${repo}/releases/download/${tag}/zotero-native-proxy.xpi`,
+                      applications: {
+                        zotero: {
+                          strict_min_version: manifest.applications.zotero.strict_min_version,
+                          strict_max_version: manifest.applications.zotero.strict_max_version,
+                        },
+                      },
+                    },
+                  ],
+                },
+              },
+            };
+            fs.writeFileSync("updates.json", JSON.stringify(updates, null, 2) + "\n");
+          ' "${{ steps.vars.outputs.version }}" "${{ steps.vars.outputs.tag }}" "${{ github.repository }}"
+
+          git add manifest.json updates.json
+          git diff --cached --quiet || git commit -m "chore: release ${{ steps.vars.outputs.tag }} [skip ci]"
+          git push origin master
