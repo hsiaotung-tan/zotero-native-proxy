@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "native-proxy@zotero.local": {
+      "updates": [
+        {
+          "version": "1.1.1",
+          "update_link": "https://github.com/hsiaotung-tan/zotero-native-proxy/releases/download/v1.1.1/zotero-native-proxy.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0",
+              "strict_max_version": "10.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
