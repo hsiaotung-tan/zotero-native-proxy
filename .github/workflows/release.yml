@@ -3,7 +3,7 @@ name: Auto Release Zotero Plugin
 on:
   push:
     tags:
-      - "v*"
+      - "*"
 
 permissions:
   contents: write
