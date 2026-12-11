@@ -3,7 +3,7 @@
   "name": "Zotero Native Proxy",
   "version": "1.1.1",
   "description": "Configure HTTP/HTTPS/SOCKS5 network proxy directly in Zotero settings",
-  "author": "Custom",
+  "author": "hsiaotung-tan",
   "applications": {
     "zotero": {
       "id": "native-proxy@zotero.local",
