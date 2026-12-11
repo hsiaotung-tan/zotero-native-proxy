@@ -1,2 +1,2 @@
 # zotero-native-proxy
-Zotero 10 Proxy 配置页面
+Zotero v7~10 Network Proxy Configuration.

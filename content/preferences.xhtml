@@ -1,0 +1,129 @@
+<vbox id="zotero-native-proxy-prefs" onload="Zotero.NativeProxyPrefs.init()">
+  <html:style>
+    .proxy-grid {
+      display: grid;
+      grid-template-columns: 120px 1fr 65px 85px;
+      gap: 10px 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .proxy-grid label {
+      margin: 0;
+    }
+    .proxy-grid input[type="text"],
+    .proxy-grid input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .proxy-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .proxy-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--fill-quinary, rgba(128, 128, 128, 0.25));
+    }
+    .proxy-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .proxy-hint {
+      font-size: 0.9em;
+      opacity: 0.72;
+      margin-top: 6px;
+    }
+    .proxy-status {
+      font-size: 0.9em;
+      margin-inline-start: auto;
+    }
+    .proxy-status-saved {
+      color: var(--accent-green, #2e7d32);
+    }
+    .proxy-status-dirty {
+      color: var(--accent-orange, #ed6c02);
+    }
+  </html:style>
+
+  <groupbox>
+    <label><html:h2 id="proxy-heading-mode"></html:h2></label>
+    <hbox align="center" style="margin-top: 6px;">
+      <label id="proxy-label-type" value="" control="proxy-type-select" />
+      <menulist id="proxy-type-select" oncommand="Zotero.NativeProxyPrefs.onTypeChange()">
+        <menupopup>
+          <menuitem id="proxy-opt-system" label="" value="5" />
+          <menuitem id="proxy-opt-manual" label="" value="1" />
+          <menuitem id="proxy-opt-none" label="" value="0" />
+        </menupopup>
+      </menulist>
+      <label id="proxy-save-status" class="proxy-status" value="" />
+    </hbox>
+    <description id="proxy-hint-save" class="proxy-hint"></description>
+  </groupbox>
+
+  <groupbox id="proxy-manual-box">
+    <label><html:h2 id="proxy-heading-manual"></html:h2></label>
+
+    <html:div class="proxy-grid">
+      <label id="proxy-label-http" value="" />
+      <html:input id="proxy-http-host" type="text" placeholder="127.0.0.1" />
+      <label id="proxy-label-http-port" value="" style="text-align: right;" />
+      <html:input id="proxy-http-port" type="number" min="0" max="65535" placeholder="7890" />
+
+      <label id="proxy-label-ssl" value="" />
+      <html:input id="proxy-ssl-host" type="text" placeholder="127.0.0.1" />
+      <label id="proxy-label-ssl-port" value="" style="text-align: right;" />
+      <html:input id="proxy-ssl-port" type="number" min="0" max="65535" placeholder="7890" />
+
+      <label id="proxy-label-socks" value="" />
+      <html:input id="proxy-socks-host" type="text" placeholder="127.0.0.1" />
+      <label id="proxy-label-socks-port" value="" style="text-align: right;" />
+      <html:input id="proxy-socks-port" type="number" min="0" max="65535" placeholder="7890" />
+    </html:div>
+
+    <vbox style="margin-top: 12px; gap: 6px;">
+      <checkbox
+        id="proxy-socks-dns"
+        label=""
+        oncommand="Zotero.NativeProxyPrefs.markDirty()"
+      />
+    </vbox>
+
+    <html:div class="proxy-row">
+      <label id="proxy-label-no-proxies" value="" style="min-width: 120px;" />
+      <html:input
+        id="proxy-no-proxies"
+        type="text"
+        style="flex: 1;"
+        placeholder="localhost, 127.0.0.1, 192.168.0.0/16"
+      />
+    </html:div>
+    <description id="proxy-hint-no-proxies" class="proxy-hint" style="margin-inline-start: 130px;"></description>
+
+    <html:div class="proxy-row" style="margin-top: 14px;">
+      <button id="proxy-btn-preset" label="" oncommand="Zotero.NativeProxyPrefs.fillPreset('127.0.0.1', 7890)" />
+      <button id="proxy-btn-clear" label="" oncommand="Zotero.NativeProxyPrefs.clearManual()" />
+    </html:div>
+  </groupbox>
+
+  <html:div class="proxy-actions">
+    <button
+      id="proxy-save-btn"
+      label=""
+      default="true"
+      disabled="true"
+      oncommand="Zotero.NativeProxyPrefs.save()"
+    />
+    <button
+      id="proxy-discard-btn"
+      label=""
+      disabled="true"
+      oncommand="Zotero.NativeProxyPrefs.discard()"
+    />
+  </html:div>
+</vbox>
