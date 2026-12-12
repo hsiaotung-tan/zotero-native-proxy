@@ -1,42 +1,44 @@
 # Zotero Native Proxy
 
-一个原生风格的 Zotero 网络代理配置插件，支持 **Zotero 7 – 10**。直接集成在 Zotero 原生设置面板中，无需手动翻找 `Config Editor` 即可直观配置 HTTP / HTTPS / SOCKS5 代理。
+**English** | [中文](README_zh.md)
 
-## ✨ 核心特性
+A native-style network proxy plugin for **Zotero 7 – 10**. It integrates directly into Zotero's Settings panel, allowing you to configure HTTP / HTTPS / SOCKS5 proxies without digging into the Config Editor.
 
-- **原生界面风格**：复用 Zotero 内置控件与样式变量，自动适配浅色 / 深色主题。
-- **完整代理配置**：支持「跟随系统代理」「手动配置代理」「不使用代理（直连）」三种模式，支持 HTTP、HTTPS、SOCKS5 及 SOCKS5 远程 DNS 解析。
-- **防误改机制**：提供「保存设置」与「放弃更改」按钮，未保存的编辑在关闭设置窗口时自动丢弃。
-- **局域网直连默认规则**：内置 `localhost, 127.0.0.1, 192.168.0.0/16` 默认绕过列表，支持标准 CIDR 网段格式。
-- **快捷操作**：支持一键填入常用本地代理端口（`127.0.0.1:7890`）及一键清空配置。
-- **中英文自动切换**：根据 Zotero 当前界面语言自动显示中文或英文（非中文环境自动切换为英文）。
-- **安全卸载**：卸载插件时自动将 Zotero 代理恢复为「跟随系统代理」，避免残留失效代理导致断网。
-- **自动检查更新**：支持在 Zotero 插件管理页面直接检查并安装最新版本。
+## ✨ Features
 
-## 📦 安装方式
+- **Native UI**: Reuses Zotero's built-in controls and theme variables, automatically adapting to light and dark modes.
+- **Full Proxy Support**: Switch between *Use system proxy settings*, *Manual proxy configuration*, and *No proxy (Direct connection)*, with HTTP, HTTPS, SOCKS5, and SOCKS5 remote DNS support.
+- **Safe Editing**: Includes **Save Settings** and **Discard Changes** buttons; unsaved edits are automatically discarded when closing the settings window.
+- **Default LAN Bypass**: Pre-configured with `localhost, 127.0.0.1, 192.168.0.0/16` using standard CIDR notation.
+- **Quick Actions**: One-click preset for common local ports (`127.0.0.1:7890`) and one-click clear.
+- **Auto Language Switching**: Automatically displays in Chinese or English based on Zotero's UI locale (defaults to English for non-Chinese locales).
+- **Safe Uninstall**: Automatically resets Zotero's proxy mode back to *Use system proxy settings* upon uninstallation.
+- **Auto Updates**: Supports checking and installing updates directly from Zotero's Plugins window.
 
-1. 前往 [Releases](https://github.com/hsiaotung-tan/zotero-native-proxy/releases) 页面，下载最新版本的 `zotero-native-proxy.xpi`。
-2. 打开 Zotero，进入 **工具 (Tools) → 插件 (Plugins)**。
-3. 将下载好的 `.xpi` 文件直接拖入插件窗口，或点击右上角齿轮图标选择 **Install Plugin From File...** 完成安装。
-4. 重启 Zotero 后即可生效。
+## 📦 Installation
 
-## 🛠️ 使用说明
+1. Download the latest `zotero-native-proxy.xpi` from the [Releases](https://github.com/hsiaotung-tan/zotero-native-proxy/releases) page.
+2. Open Zotero and go to **Tools → Plugins**.
+3. Drag and drop the `.xpi` file into the Plugins window, or click the gear icon in the top-right corner and select **Install Plugin From File...**.
+4. Restart Zotero to apply.
 
-1. 打开 Zotero，进入 **编辑 (Edit) → 设置 (Settings)**。
-2. 在左侧导航栏点击 **网络代理 (Network Proxy)**。
-3. 选择连接方式并填写对应的代理地址与端口，点击底部的 **保存设置 (Save Settings)** 即可生效。
+## 🛠️ Usage
 
-> **提示：**
-> - 若修改代理后部分第三方插件仍沿用旧连接，重启 Zotero 即可完全生效。
-> - 「不使用代理的地址」支持英文逗号分隔，IP 网段请使用 CIDR 格式（如 `192.168.0.0/16`），不支持 `*` 通配符。
+1. Open Zotero and go to **Edit → Settings** (or **Zotero → Settings** on macOS).
+2. Select **Network Proxy** from the left sidebar.
+3. Choose a connection mode, enter your proxy host and port, and click **Save Settings**.
 
-## 🔄 检查更新
+> **Notes:**
+> - If some third-party plugins still use the previous connection after changing proxy settings, restart Zotero.
+> - Separate entries in **No Proxy for** with commas. Use CIDR notation for IP ranges (e.g., `192.168.0.0/16`); `*` wildcards are not supported by Gecko.
 
-本插件已接入 GitHub Releases 自动更新。在 Zotero 的 **工具 → 插件** 页面点击右上角齿轮图标 → **检查更新 (Check for Updates)** 即可获取最新版本。
+## 🔄 Updates
 
-## 💻 本地打包
+This plugin supports automatic updates via GitHub Releases. Go to **Tools → Plugins**, click the gear icon, and select **Check for Updates**.
 
-如需自行修改源码并打包：
+## 💻 Build from Source
+
+To package the `.xpi` locally after modifying the source code:
 
 ```bash
 # Windows (PowerShell) / macOS / Linux
