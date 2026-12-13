@@ -1,5 +1,7 @@
 # Zotero Native Proxy
 
+[![Zotero Chinese Community · Collected](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+
 **English** | [中文](README_zh.md)
 
 A native-style network proxy plugin for **Zotero 7 – 10**. It integrates directly into Zotero's Settings panel, allowing you to configure HTTP / HTTPS / SOCKS5 proxies without digging into the Config Editor.
