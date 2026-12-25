@@ -2,7 +2,7 @@
 
 [![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
-一个原生风格的 Zotero 网络代理配置插件，支持 **Zotero 7 – 10**。直接集成在 Zotero 原生设置面板中，无需手动翻找 `Config Editor` 即可直观配置 HTTP / HTTPS / SOCKS5 代理。
+一个原生风格的 Zotero 网络代理配置插件，支持 **Zotero 7 – 11**。直接集成在 Zotero 原生设置面板中，无需手动翻找 `Config Editor` 即可直观配置 HTTP / HTTPS / SOCKS5 代理。
 
 ## ✨ 核心特性
 

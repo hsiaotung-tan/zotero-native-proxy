@@ -4,7 +4,7 @@
 
 **English** | [中文](README_zh.md)
 
-A native-style network proxy plugin for **Zotero 7 – 10**. It integrates directly into Zotero's Settings panel, allowing you to configure HTTP / HTTPS / SOCKS5 proxies without digging into the Config Editor.
+A native-style network proxy plugin for **Zotero 7 – 11**. It integrates directly into Zotero's Settings panel, allowing you to configure HTTP / HTTPS / SOCKS5 proxies without digging into the Config Editor.
 
 ## ✨ Features
 
